@@ -58,7 +58,7 @@ int main(){
 	" vim but makes my text sooo much easier to read for me rather than one"
 	" veerrry long line tho vim prbly has something like this\n");
 
-	printf("\nbefore I go I will list some key things in uemacs I found:\n\n");
+	printf("\nbefore I go I will list some key keyboard shotcuts in uemacs I found:\n\n");
 
 	printf("aborting any one of these(or if confused) -> ctrl+g\n");
 	printf("help -> esc+?\n");
