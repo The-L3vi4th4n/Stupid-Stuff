@@ -2,6 +2,8 @@
 
 void colDecode(char code);
 
+int toInt(char* num);
+
 int main(int argc, char **argv){
 	char colCode[19];
 	for (int i = 0; i < 19; i++){
@@ -11,6 +13,8 @@ int main(int argc, char **argv){
 			colCode[i]='r';
 		} else colCode[i]='w';
 	}
+	int chard = 38;
+	if (argc>=4) chard = toInt(argv[3]);
 	if (argc<2){
 		printf("\e[1;31mtext not given!!!\npass the output from fastfetch like %s \"$(fastfetch)\"\e[0m\n", argv[0]);
 	} else {
@@ -18,7 +22,6 @@ int main(int argc, char **argv){
 		int l = 1;
 		int bl = 0;
 		int bs = 0;
-		int chard = 38;
 		int charc = 0;
 		for (int i = 0; argv[1][i]!=0; i++){
 			if (argv[1][i]=='\n'){
@@ -58,4 +61,12 @@ void colDecode(char code){
 	else if (code == 'c') printf("\e[1;36m");
 	else if (code == 'w') printf("\e[1;37m");
 	else printf("\e[1;31minvalid code !!!! here is a list of valid codes: d, r, g, y, b, p, c, w\e[0m\n");
+}
+
+int toInt(char* num){
+	int ret = 0;
+	for (int i = 0; num[i]>='0' && num[i]<='9'; i++){
+		ret = (ret*10) + num[i] - 48;
+	}
+	return ret;
 }
