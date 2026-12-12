@@ -1,7 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void colDecode(int* code);
+void colDecode1(int* code);
+void colDecode2(int* code);
+void colDecode3(int* code);
+void colDecode4(int* code);
+void colDecode5(int* code);
+void colDecode6(int* code);
+void colDecode7(int* code);
+void colDecode8(int* code);
 
 char cmpstr(char* textA, char* textB, size_t size);
 
@@ -18,10 +25,10 @@ void aroaceCode(int* colCode);
 
 int main(int argc, char **argv){
 	int* colCode = malloc(sizeof(int) * 19 * 3);
+	void (*colDecode)(int* colcode) = &colDecode1;
 
 	if (argc>=2 && (cmpstr(argv[1], "help", 0)==0 || cmpstr(argv[1], "h", 0)==0)){
-		printf("tool flags: %s [input(usually meant to be fastfetch)] [flagtype(optional)] [flag width(optional)]\n", argv[0]);
-		printf("this requires 24 bit color(and for now it doesn't have an option to drop down to lower colors like 256 colors and 8 colors though that is an eventual feature prbly)\n\n");
+		printf("tool flags: %s [input(usually meant to be fastfetch)] [flagtype(optional)] [flag width(optional)] [render mode(optional)]\n\n", argv[0]);
 		printf("note: I tried my best to make these flags fit the 19 lines to my best extent but some flags are bound to be wrong because I am horrible at this.\nIf you find such a flag, place a comment with a solution or push a change and I will update the colors if I see it.\nOr you can just copy the whole file ofc if u give credit because the file is MIT\n\n");
 		printf("if the flag doesn't match any of the ones accepted, a default flag is chosen(ig that leaves config files to be made but idk how to make them yet)\n");
 		printf("flagtype options(so far):\n");
@@ -33,6 +40,18 @@ int main(int argc, char **argv){
 		printf(" --> aro(mantic)\n");
 		printf(" --> asexual/ace\n");
 		printf(" --> aroace\n");
+		printf("\n");
+		printf("render modes(use the number given):\n");
+		printf(" 1. default(24 bit)\n");
+		printf(" 2. 256 colors\n");
+		printf(" 3. 8 colors [doesn't work]\n");
+		printf(" 4. 256 colors(mod)\n");
+		printf(" 5. 8 colors(mod)\n");
+		printf(" 6. 24 bit(chaos)\n");
+		printf(" 7. 256 colors(chaos)\n");
+		printf(" 8. 8 colors(chaos)\n\n");
+		printf("any mode with (mod) uses the lazy shortcut of a modulus rather than calculating the actual best color\n");
+		printf("any mode with (chaos) uses(or at least tries to use) percieved luminance to find the final color\n");
 		return 0;
 	}
 
@@ -58,6 +77,19 @@ int main(int argc, char **argv){
 			*(colCode+(i*3)+1)=253;
 			*(colCode+(i*3)+2)=208;
 		}
+	}
+
+	if (argc>=5){
+		int renm = toInt(argv[4]);
+		if (renm==1) colDecode=&colDecode1;
+		else if (renm==2) colDecode=&colDecode2;
+		else if (renm==3) colDecode=&colDecode3;
+		else if (renm==4) colDecode=&colDecode4;
+		else if (renm==5) colDecode=&colDecode5;
+		else if (renm==6) colDecode=&colDecode6;
+		else if (renm==7) colDecode=&colDecode7;
+		else if (renm==8) colDecode=&colDecode8;
+		else colDecode=&colDecode1;
 	}
 
 	int chard = 38;
@@ -98,8 +130,61 @@ int main(int argc, char **argv){
 	}
 }
 
-void colDecode(int* code){
+void colDecode1(int* code){
 	printf("\e[1;38;2;%d;%d;%dm", code[0], code[1], code[2]);
+}
+
+void colDecode2(int* code){
+	int col = ((code[0]*7/255) << 5) + ((code[1]*7/255) << 2) + (code[2]*3/255);
+	col = col & 0xFF;
+	printf("\e[38;5;%dm", col);
+}
+
+void colDecode3(int* code){
+	char r, g, b;
+	int col;
+	r = code[0]>=128;
+	g = code[1]>=128;	
+	b = code[2]>=128;
+	if (r==0 && g==0 && b==0) col = 30;
+	else if (r==0 && g==0 && b==1) col = 31;
+	else if (r==0 && g==1 && b==0) col = 32;
+	else if (r==0 && g==1 && b==1) col = 33;
+	else if (r==1 && g==0 && b==0) col = 34;
+	else if (r==1 && g==0 && b==1) col = 35;
+	else if (r==1 && g==1 && b==0) col = 36;
+	else if (r==1 && g==1 && b==1) col = 37;
+	printf("\e[%dm", col);
+}
+
+void colDecode4(int* code){
+	int col = (code[0] + code[1] + code[2])%256;
+	printf("\e[38;5;%dm", col);
+}
+
+void colDecode5(int* code){
+	int col = (code[0] + code[1] + code[2])%8;
+	col+=30;
+	printf("\e[%dm", col);
+}
+
+
+void colDecode6(int* code){
+	double cola, colb, colc;
+	cola = code[0]*0.2126;
+	colb = code[1]*0.7152;
+	colc = code[2]*0.0722;
+	printf("\e[1;38;2;%d;%d;%dm", (int)(cola+colb+colc), (int)(cola+colb+colc), (int)(cola+colb+colc));
+}
+
+void colDecode7(int* code){
+	int col = (int)((double)(code[0])*0.2126 + (double)(code[1])*0.7152 + (double)(code[2])*0.0722)%256;
+	printf("\e[38;5;%dm", col);
+}
+
+void colDecode8(int* code){
+	int col = ((int)((double)(code[0])*0.2126 + (double)(code[1])*0.7152 + (double)(code[2])*0.0722)%8)+30;
+	printf("\e[%dm", col);
 }
 
 char cmpstr(char* textA, char* textB, size_t size){
