@@ -1,17 +1,25 @@
 #include <stdio.h>
 
-void colDecode(char code);
+void colDecode(int* code);
 
 int toInt(char* num);
 
 int main(int argc, char **argv){
-	char colCode[19];
+	int colCode[19][3];
 	for (int i = 0; i < 19; i++){
 		if (i<4 || i>14){
-			colCode[i]='b';
+			colCode[i][0]=91;
+			colCode[i][1]=206;
+			colCode[i][2]=250;
 		} else if (i<8 || i > 10){
-			colCode[i]='r';
-		} else colCode[i]='w';
+			colCode[i][0]=245;
+			colCode[i][1]=169;
+			colCode[i][2]=184;
+		} else{
+			colCode[i][0]=255;
+			colCode[i][1]=255;
+			colCode[i][2]=255;
+		}
 	}
 	int chard = 38;
 	if (argc>=4) chard = toInt(argv[3]);
@@ -51,16 +59,8 @@ int main(int argc, char **argv){
 	}
 }
 
-void colDecode(char code){
-	if      (code == 'd') printf("\e[1;30m");
-	else if (code == 'r') printf("\e[1;31m");
-	else if (code == 'g') printf("\e[1;32m");
-	else if (code == 'y') printf("\e[1;33m");
-	else if (code == 'b') printf("\e[1;34m");
-	else if (code == 'p') printf("\e[1;35m");
-	else if (code == 'c') printf("\e[1;36m");
-	else if (code == 'w') printf("\e[1;37m");
-	else printf("\e[1;31minvalid code !!!! here is a list of valid codes: d, r, g, y, b, p, c, w\e[0m\n");
+void colDecode(int* code){
+	printf("\e[1;38;2;%d;%d;%dm", code[0], code[1], code[2]);
 }
 
 int toInt(char* num){
