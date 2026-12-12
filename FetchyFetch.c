@@ -16,6 +16,8 @@ int main(int argc, char **argv){
 	} else {
 		colDecode(colCode[0]);
 		int l = 1;
+		int bl = 0;
+		int bs = 0;
 		int chard = 115;
 		int charc = 0;
 		for (int i = 0; argv[1][i]!=0; i++){
@@ -23,16 +25,24 @@ int main(int argc, char **argv){
 				if (l<19) colDecode(colCode[l]);
 				else printf("\e[0m");
 				l++;
+				bs = 0;
+				bl = 0;
 				charc = 0;
 			} else if (argv[1][i]=='\t'){
 				charc++;
 			} else{
 				charc+=3;
 			}
-			if (charc>chard){
+			if (charc>chard && bl==0){
+				bl = 1;
+				printf("\e[1;34m");
+			}
+			if (bl==1 && argv[1][i]==':'){
 				printf("\e[0m");
 			}
-			printf("%c", argv[1][i]);
+			if (bl==1 && argv[1][i]=='@'){
+				printf("\e[0m@\e[1;34m");
+			} else printf("%c", argv[1][i]);
 		}
 		printf("\e[0m\n");
 	}
