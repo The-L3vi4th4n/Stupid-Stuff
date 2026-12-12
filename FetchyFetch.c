@@ -18,7 +18,7 @@ int main(int argc, char **argv){
 		int l = 1;
 		int bl = 0;
 		int bs = 0;
-		int chard = 115;
+		int chard = 38;
 		int charc = 0;
 		for (int i = 0; argv[1][i]!=0; i++){
 			if (argv[1][i]=='\n'){
@@ -29,9 +29,9 @@ int main(int argc, char **argv){
 				bl = 0;
 				charc = 0;
 			} else if (argv[1][i]=='\t'){
-				charc++;
+				charc+=8-(charc%8);
 			} else{
-				charc+=3;
+				charc++;
 			}
 			if (charc>chard && bl==0){
 				bl = 1;
