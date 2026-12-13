@@ -307,15 +307,15 @@ void gayCode(int* colCode){
 			*(colCode+(i*3))=36;
 			*(colCode+(i*3)+1)=206;
 			*(colCode+(i*3)+2)=170;
-		} else if (i<13){
+		} else if (i<11){
 			*(colCode+(i*3))=152;
 			*(colCode+(i*3)+1)=232;
 			*(colCode+(i*3)+2)=193;
-		} else if (i<14){
+		} else if (i<13){
 			*(colCode+(i*3))=255;
 			*(colCode+(i*3)+1)=255;
 			*(colCode+(i*3)+2)=255;
-		} else if (i<17){
+		} else if (i<16){
 			*(colCode+(i*3))=123;
 			*(colCode+(i*3)+1)=173;
 			*(colCode+(i*3)+2)=226;
