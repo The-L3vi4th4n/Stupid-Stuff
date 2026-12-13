@@ -29,7 +29,8 @@ int main(int argc, char **argv){
 
 	if (argc>=2 && (cmpstr(argv[1], "help", 0)==0 || cmpstr(argv[1], "h", 0)==0)){
 		printf("tool flags: %s [input(usually meant to be fastfetch)] [flagtype(optional)] [flag width(optional)] [render mode(optional)]\n\n", argv[0]);
-		printf("note: I tried my best to make these flags fit into 19 lines(which means in the future I will need a scalling tool for stuff likeapline but I currently have a simple fix version of it) to my best extent but some flags are bound to be wrong because I am horrible at this.\nIf you find such a flag, place a comment with a solution or push a change and I will update the colors if I see it.\nOr you can just copy the whole file ofc if u give credit because the file is MIT\n\n");
+		printf("if flag width is 0, every line is colored in\n\n");
+		printf("note: I tried my best to make these flags fit into 19 lines(which means in the future I will need a scalling tool for stuff like apline(40 letters across) and templeOS(34 letters across) but I currently have a simple fix version of it) to my best extent but some flags are bound to be wrong because I am horrible at this.\nIf you find such a flag, place a comment with a solution or push a change and I will update the colors if I see it.\nOr you can just copy the whole file ofc if u give credit because the file is MIT\n\n");
 		printf("if the flag doesn't match any of the ones accepted, a default flag is chosen(ig that leaves config files to be made but idk how to make them yet)\n");
 		printf("flagtype options(so far):\n");
 		printf(" --> trans(gender)\n");
@@ -115,19 +116,18 @@ int main(int argc, char **argv){
 			} else{
 				charc++;
 			}
-			if (charc>chard && bl==0){
+			if (charc>chard && chard!=0 && bl==0){
 				bl = 1;
 				printf("\e[1;34m");
 			}
 			if (bl==1 && argv[1][i]==':'){
 				printf("\e[0m");
 			}
-			if (bl==1 && argv[1][i]=='@'){
-				printf("\e[0m@\e[1;34m");
-			} else printf("%c", argv[1][i]);
+			printf("%c", argv[1][i]);
 		}
 		printf("\e[0m\n");
 	}
+	free(colCode);
 }
 
 void colDecode1(int* code){
