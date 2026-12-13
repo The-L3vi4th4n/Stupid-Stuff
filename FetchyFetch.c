@@ -22,27 +22,38 @@ void bisexualCode(int* colCode);
 void aromanticCode(int* colCode);
 void asexualCode(int* colCode);
 void aroaceCode(int* colCode);
+void nonbinaryCode(int* colCode);
+void pansexualCode(int* colCode);
+
+void hamburgerCode(int* colCode);
 
 int main(int argc, char **argv){
 	int* colCode = malloc(sizeof(int) * 19 * 3);
 	void (*colDecode)(int* colcode) = &colDecode1;
 
 	if (argc>=2 && (cmpstr(argv[1], "help", 0)==0 || cmpstr(argv[1], "h", 0)==0)){
-		printf("tool flags: %s [input(usually meant to be fastfetch)] [flagtype(optional)] [flag width(optional)] [render mode(optional)]\n\n", argv[0]);
+		printf("tool flags: %s [input(usually meant to be fastfetch)] [overlay(optional)] [flag width(optional)] [render mode(optional)]\n\n", argv[0]);
 		printf("if flag width is 0, every line is colored in\n\n");
 		printf("note: I tried my best to make these flags fit into 19 lines(which means in the future I will need a scalling tool for stuff like apline(40 letters across) and templeOS(34 letters across) but I currently have a simple fix version of it) to my best extent but some flags are bound to be wrong because I am horrible at this.\nIf you find such a flag, place a comment with a solution or push a change and I will update the colors if I see it.\nOr you can just copy the whole file ofc if u give credit because the file is MIT\n\n");
 		printf("if the flag doesn't match any of the ones accepted, a default flag is chosen(ig that leaves config files to be made but idk how to make them yet)\n");
-		printf("flagtype options(so far):\n");
+		printf("flag overlay options(so far and eventually):\n");
 		printf(" --> trans(gender)\n");
 		printf(" --> pride\n");
 		printf(" --> gay\n");
 		printf(" --> lesbian\n");
 		printf(" --> bi(sexual)\n");
 		printf(" --> aro(mantic)\n");
-		printf(" --> asexual/ace\n");
+		printf(" --> asexual / ace\n");
 		printf(" --> aroace\n");
+		printf(" --> non-binary / !01 (not binary)\n");
+		printf(" --> pansexual\n");
+		printf(" --> demisexual [needs 2d grid upgrade]\n");
+		printf(" --> demiromantic [needs 2d grid upgrade]\n");
 		printf("\n");
-		printf("render modes(use the number given):\n");
+		printf("other overlay options(so far and eventually):\n");
+		printf(" --> hamburger / ham\n");
+		printf("\n");
+		printf("render modes(use the numbers given below, though the modes are not perfect):\n");
 		printf(" 1. default(24 bit)\n");
 		printf(" 2. 256 colors\n");
 		printf(" 3. 8 colors [doesn't work]\n");
@@ -65,6 +76,10 @@ int main(int argc, char **argv){
 		else if (cmpstr(argv[2], "aromantic", 0)==0 || cmpstr(argv[2], "aro", 0)==0) aromanticCode(colCode);
 		else if (cmpstr(argv[2], "asexual", 0)==0 || cmpstr(argv[2], "ace", 0)==0) asexualCode(colCode);
 		else if (cmpstr(argv[2], "aroace", 0)==0) aroaceCode(colCode);
+		else if (cmpstr(argv[2], "non-binary", 0)==0 || cmpstr(argv[2], "!01", 0)==0) nonbinaryCode(colCode);
+		else if (cmpstr(argv[2], "pansexual", 0)==0 || cmpstr(argv[2], "pan", 0)==0) pansexualCode(colCode);
+
+		else if (cmpstr(argv[2], "hamburger", 0)==0 || cmpstr(argv[2], "ham", 0)==0) hamburgerCode(colCode);
 		else {
 			for (int i = 0; i < 19; i++){
 				*(colCode+(i*3))=255;
@@ -319,11 +334,11 @@ void lesbianCode(int* colCode){
 
 void bisexualCode(int* colCode){
 	for (int i = 0; i < 19; i++){
-		if (i<4 || i>14){
+		if (i<6){
 			*(colCode+(i*3))=214;
 			*(colCode+(i*3)+1)=2;
 			*(colCode+(i*3)+2)=112;
-		} else if (i<8 || i > 10){
+		} else if (i<13){
 			*(colCode+(i*3))=115;
 			*(colCode+(i*3)+1)=79;
 			*(colCode+(i*3)+2)=150;
@@ -405,6 +420,72 @@ void aroaceCode(int* colCode){
 			*(colCode+(i*3))=32;
 			*(colCode+(i*3)+1)=56;
 			*(colCode+(i*3)+2)=86;
+		}
+	}
+}
+
+void nonbinaryCode(int* colCode){
+	for (int i = 0; i < 19; i++){
+		if (i<5){
+			*(colCode+(i*3))=252;
+			*(colCode+(i*3)+1)=244;
+			*(colCode+(i*3)+2)=52;
+		} else if (i<8){
+			*(colCode+(i*3))=255;
+			*(colCode+(i*3)+1)=255;
+			*(colCode+(i*3)+2)=255;
+		} else if (i<12){
+			*(colCode+(i*3))=156;
+			*(colCode+(i*3)+1)=89;
+			*(colCode+(i*3)+2)=209;
+		} else{
+			*(colCode+(i*3))=44;
+			*(colCode+(i*3)+1)=44;
+			*(colCode+(i*3)+2)=44;
+		}
+	}
+}
+
+void pansexualCode(int* colCode){
+	for (int i = 0; i < 19; i++){
+		if (i<6){
+			*(colCode+(i*3))=255;
+			*(colCode+(i*3)+1)=33;
+			*(colCode+(i*3)+2)=140;
+		} else if (i<13){
+			*(colCode+(i*3))=255;
+			*(colCode+(i*3)+1)=216;
+			*(colCode+(i*3)+2)=0;
+		} else{
+			*(colCode+(i*3))=33;
+			*(colCode+(i*3)+1)=170;
+			*(colCode+(i*3)+2)=255;
+		}
+	}
+}
+
+void hamburgerCode(int* colCode){
+	for (int i = 0; i < 19; i++){
+		if (i<5){
+			*(colCode+(i*3))=229;
+			*(colCode+(i*3)+1)=203;
+			*(colCode+(i*3)+2)=122;
+		} else if (i<9){
+			*(colCode+(i*3))=50;
+			*(colCode+(i*3)+1)=199;
+			*(colCode+(i*3)+2)=4;
+		} else if (i<11){
+			*(colCode+(i*3))=69;
+			*(colCode+(i*3)+1)=1;
+			*(colCode+(i*3)+2)=1;
+		} else if (i<15){
+			*(colCode+(i*3))=236;
+			*(colCode+(i*3)+1)=53;
+			*(colCode+(i*3)+2)=33;
+		} else{
+			*(colCode+(i*3))=229;
+			*(colCode+(i*3)+1)=203;
+			*(colCode+(i*3)+2)=122;
 		}
 	}
 }
