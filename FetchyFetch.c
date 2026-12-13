@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+int findChard(char* text);
+
 void colDecode1(int* code);
 void colDecode2(int* code);
 void colDecode3(int* code);
@@ -33,8 +35,9 @@ int main(int argc, char **argv){
 
 	if (argc>=2 && (cmpstr(argv[1], "help", 0)==0 || cmpstr(argv[1], "h", 0)==0)){
 		printf("tool flags: %s [input(usually meant to be fastfetch)] [overlay(optional)] [flag width(optional)] [render mode(optional)]\n\n", argv[0]);
-		printf("if flag width is 0, every line is colored in\n\n");
-		printf("note: I tried my best to make these flags fit into 19 lines(which means in the future I will need a scalling tool for stuff like apline(40 letters across) and templeOS(34 letters across) but I currently have a simple fix version of it) to my best extent but some flags are bound to be wrong because I am horrible at this.\nIf you find such a flag, place a comment with a solution or push a change and I will update the colors if I see it.\nOr you can just copy the whole file ofc if u give credit because the file is MIT\n\n");
+		printf("if flag width is 0, every line is colored in\n");
+		printf("if flag width is -1, the end of the logo is calculated using th start of the dashes in the second line\n\n");
+		printf("note: I tried my best to make these flags fit into 19 lines(which means in the future I will need a scalling tool for stuff for tools with more or less than 19 lines but I currently have a simple fix version of it if it's more but not less) to my best extent but some flags are bound to be wrong because I am horrible at this.\nIf you find such a flag, place a comment with a solution or push a change and I will update the colors if I see it.\nOr you can just copy the whole file ofc if u give credit because the file is MIT\n\n");
 		printf("if the flag doesn't match any of the ones accepted, a default flag is chosen(ig that leaves config files to be made but idk how to make them yet)\n");
 		printf("flag overlay options(so far and eventually):\n");
 		printf(" --> trans(gender)\n");
@@ -108,6 +111,7 @@ int main(int argc, char **argv){
 
 	int chard = 38;
 	if (argc>=4) chard = toInt(argv[3]);
+	if (chard==-1) chard=findChard(argv[1]);
 	if (argc<2){
 		printf("\e[1;31mtext not given!!!\npass the output from fastfetch like %s \"$(fastfetch)\"\e[0m\n", argv[0]);
 	} else {
@@ -141,6 +145,22 @@ int main(int argc, char **argv){
 		printf("\e[0m\n");
 	}
 	free(colCode);
+}
+
+int findChard(char* text){
+	char n=0;
+	int charl=0;
+	int dist=0;
+	for (int i = 0; *(text+i)!=0; i++){
+		dist++;
+		if (*(text+i)=='\n'){
+			dist=0;
+			n++;
+		}
+		if (n==2) break;
+		if (*(text+i)==' ' || *(text+i)=='\t') charl = dist;
+	}
+	return charl;
 }
 
 void colDecode1(int* code){
@@ -216,8 +236,15 @@ redo:
 
 int toInt(char* num){
 	int ret = 0;
-	for (int i = 0; num[i]>='0' && num[i]<='9'; i++){
+	int ng = 0;
+	if (num[0]=='-'){
+		ng = 1;
+	}
+	for (int i = ng; num[i]>='0' && num[i]<='9'; i++){
 		ret = (ret*10) + num[i] - 48;
+	}
+	if (ng){
+		ret = 0 - ret;
 	}
 	return ret;
 }
