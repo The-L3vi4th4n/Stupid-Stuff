@@ -10,7 +10,7 @@ void colDecode6(int* code);
 void colDecode7(int* code);
 void colDecode8(int* code);
 
-char cmpstr(char* textA, char* textB, size_t size);
+int cmpstr(char* textA, char* textB, size_t size);
 
 int toInt(char* num);
 
@@ -81,13 +81,11 @@ int main(int argc, char **argv){
 
 		else if (cmpstr(argv[2], "hamburger", 0)==0 || cmpstr(argv[2], "ham", 0)==0) hamburgerCode(colCode);
 		else {
-			for (int i = 0; i < 19; i++){
-				*(colCode+(i*3))=255;
-				*(colCode+(i*3)+1)=253;
-				*(colCode+(i*3)+2)=208;
-			}
+			printf("\e[1;31m%s is not valid\e[0m\n", argv[2]);
+			return -1;
 		}
 	} else {
+		printf("\e[1;31mno theme found so defaulting to a cream color\e[0m\n\n");
 		for (int i = 0; i < 19; i++){
 			*(colCode+(i*3))=255;
 			*(colCode+(i*3)+1)=253;
@@ -202,7 +200,7 @@ void colDecode8(int* code){
 	printf("\e[%dm", col);
 }
 
-char cmpstr(char* textA, char* textB, size_t size){
+int cmpstr(char* textA, char* textB, size_t size){
 	char retVal = 0;
 	int i = 0;
 redo:
