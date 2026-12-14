@@ -36,7 +36,7 @@ int main(int argc, char **argv){
 	if (argc>=2 && (cmpstr(argv[1], "help", 0)==0 || cmpstr(argv[1], "h", 0)==0)){
 		printf("tool flags: %s [input(usually meant to be fastfetch)] [overlay(optional)] [flag width(optional)] [render mode(optional)]\n\n", argv[0]);
 		printf("if flag width is 0, every line is colored in\n");
-		printf("if flag width is -1, the end of the logo is calculated using th start of the dashes in the second line\n\n");
+		printf("if flag width is -1, the end of the logo is calculated using the start of the dashes in the second line\n\n");
 		printf("note: I tried my best to make these flags fit into 19 lines(which means in the future I will need a scalling tool for stuff for tools with more or less than 19 lines but I currently have a simple fix version of it if it's more but not less) to my best extent but some flags are bound to be wrong because I am horrible at this.\nIf you find such a flag, place a comment with a solution or push a change and I will update the colors if I see it.\nOr you can just copy the whole file ofc if u give credit because the file is MIT\n\n");
 		printf("if the flag doesn't match any of the ones accepted, a default flag is chosen(ig that leaves config files to be made but idk how to make them yet)\n");
 		printf("flag overlay options(so far and eventually):\n");
@@ -109,7 +109,7 @@ int main(int argc, char **argv){
 		else colDecode=&colDecode1;
 	}
 
-	int chard = 38;
+	int chard = -1;
 	if (argc>=4) chard = toInt(argv[3]);
 	if (chard==-1) chard=findChard(argv[1]);
 	if (argc<2){
@@ -133,11 +133,13 @@ int main(int argc, char **argv){
 			} else{
 				charc++;
 			}
-			if (charc>chard && chard!=0 && bl==0){
+			if (charc==chard){
+				printf("\e[0m");
+			}else if (charc>chard && chard!=0 && bl==0 && argv[1][i]!=' ' && argv[1][i]!='\t'){
 				bl = 1;
 				printf("\e[1;34m");
 			}
-			if (bl==1 && argv[1][i]==':'){
+			else if (bl==1 && argv[1][i]==':'){
 				printf("\e[0m");
 			}
 			printf("%c", argv[1][i]);
@@ -160,7 +162,7 @@ int findChard(char* text){
 		if (n==2) break;
 		if (*(text+i)==' ' || *(text+i)=='\t') charl = dist;
 	}
-	return charl;
+	return charl - 3;
 }
 
 void colDecode1(int* code){
