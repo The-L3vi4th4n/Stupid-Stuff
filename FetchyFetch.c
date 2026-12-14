@@ -133,7 +133,7 @@ int main(int argc, char **argv){
 			} else{
 				charc++;
 			}
-			if (charc==chard){
+			if (charc==chard && chard!=0){
 				printf("\e[0m");
 			}else if (charc>chard && chard!=0 && bl==0 && argv[1][i]!=' ' && argv[1][i]!='\t'){
 				bl = 1;
