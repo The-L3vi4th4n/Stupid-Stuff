@@ -84,11 +84,11 @@ int main(int argc, char **argv){
 
 		else if (cmpstr(argv[2], "hamburger", 0)==0 || cmpstr(argv[2], "ham", 0)==0) hamburgerCode(colCode);
 		else {
-			printf("\e[1;31m%s is not valid\e[0m\n", argv[2]);
+			printf("\e[1;31m%s is not a valid option as of yet\e[0m\n", argv[2]);
 			return -1;
 		}
 	} else {
-		printf("\e[1;31mno theme found so defaulting to a cream color\e[0m\n\n");
+		printf("\e[1;31mno overlay found so defaulting to a cream color; please pass an overlay (e.g. pride, bi and '!01')\nlook at %s help for more detail\e[0m\n\n", argv[0]);
 		for (int i = 0; i < 19; i++){
 			*(colCode+(i*3))=255;
 			*(colCode+(i*3)+1)=253;
@@ -98,7 +98,8 @@ int main(int argc, char **argv){
 
 	if (argc>=5){
 		int renm = toInt(argv[4]);
-		if (renm==1) colDecode=&colDecode1;
+		if (renm<=0) printf("\e[1;31minvalid render mode so defaulting to 1\nlook at %s help for more detail\e[0m\n\n", argv[0]);
+		else if (renm==1) colDecode=&colDecode1;
 		else if (renm==2) colDecode=&colDecode2;
 		else if (renm==3) colDecode=&colDecode3;
 		else if (renm==4) colDecode=&colDecode4;
@@ -112,6 +113,10 @@ int main(int argc, char **argv){
 	int chard = -1;
 	if (argc>=4) chard = toInt(argv[3]);
 	if (chard==-1) chard=findChard(argv[1]);
+	if (chard<-1){
+		printf("\e[1;31minvaid width given so defaulting to -1\nlook at %s help for more detail\e[0m\n\n", argv[0]);
+		chard = findChard(argv[1]);
+	}
 	if (argc<2){
 		printf("\e[1;31mtext not given!!!\npass the output from fastfetch like %s \"$(fastfetch)\"\e[0m\n", argv[0]);
 	} else {
