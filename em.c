@@ -46,6 +46,11 @@ int main(){
 	" is not a good thing but like I want to use it because I can and y"
 	" not?\n");
 
+	printf(" update: I just read the entireity of the most recent commit as"
+	" of now and realized he does actually think people can use it but didn't"
+	" update the readme as of yet. This isn't important but I wanted to update"
+	" this to not be factually incorrect\n");
+
 	printf("4. it is made in C and I love C as it's also minimal\n");
 
 	printf("5. it's has no autocorrent and suggest, which is actually why I"
