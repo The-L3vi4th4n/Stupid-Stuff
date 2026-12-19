@@ -243,15 +243,20 @@ void colDecode10(int* code){
 	int n1=code[0];
 	int n2=code[1];
 	int n3=code[2];
-	if (kevin < 19){
-		if (code[0]!=code[3] || code[1]!=code[4] || code[2]!=code[5]){
-			if (code[0]<code[3]) n1 += code[3]>>4;
-			else n1 -= code[3]>>2;
-			if (code[1]<code[4]) n2 += code[4]>>4;
-			else n2 -= code[4]>>2;
-			if (code[2]<code[5]) n3 += code[5]>>4;
-			else n3 -= code[5]>>2;
-		}
+	if (kevin < 19 && (code[0]!=code[3] || code[1]!=code[4] || code[2]!=code[5])){
+		if (code[0]<code[3]) n1 += code[3]>>4;
+		else n1 -= code[3]>>2;
+		if (code[1]<code[4]) n2 += code[4]>>4;
+		else n2 -= code[4]>>2;
+		if (code[2]<code[5]) n3 += code[5]>>4;
+		else n3 -= code[5]>>2;
+	} else if (0 && kevin > 1 && (code[0]!=*(code-3) || code[1]!=*(code-2) || code[2]!=*(code-1))){
+		if (code[0]>*(code-3)) n1 += *(code-3)>>4;
+		else n1 -= *(code-3)>>2;
+		if (code[1]>*(code-2)) n2 += *(code-2)>>4;
+		else n2 -= *(code-2)>>2;
+		if (code[2]>*(code-1)) n3 += *(code-1)>>4;
+		else n3 -= *(code-1)>>2;
 	}
 	printf("\e[1;38;2;%d;%d;%dm", n1, n2, n3);
 }
