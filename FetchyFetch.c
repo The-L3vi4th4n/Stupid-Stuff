@@ -11,6 +11,8 @@ void colDecode5(int* code);
 void colDecode6(int* code);
 void colDecode7(int* code);
 void colDecode8(int* code);
+void colDecode9(int* code);
+void colDecode10(int* code);
 
 int cmpstr(char* textA, char* textB, size_t size);
 
@@ -64,7 +66,9 @@ int main(int argc, char **argv){
 		printf(" 5. 8 colors(mod)\n");
 		printf(" 6. 24 bit(chaos)\n");
 		printf(" 7. 256 colors(chaos)\n");
-		printf(" 8. 8 colors(chaos)\n\n");
+		printf(" 8. 8 colors(chaos)\n");
+		printf(" 9. 24 bit colors flipped\n");
+		printf(" 10. 24 bit color blend mode attempt\n\n");
 		printf("any mode with (mod) uses the lazy shortcut of a modulus rather than calculating the actual best color\n");
 		printf("any mode with (chaos) uses(or at least tries to use) percieved luminance to find the final color\n");
 		return 0;
@@ -107,7 +111,9 @@ int main(int argc, char **argv){
 		else if (renm==6) colDecode=&colDecode6;
 		else if (renm==7) colDecode=&colDecode7;
 		else if (renm==8) colDecode=&colDecode8;
-		else colDecode=&colDecode1;
+		else if (renm==9) colDecode=&colDecode9;
+		else if (renm==10) colDecode=&colDecode10;
+		else printf("\e[1;31minvalid render mode so defaulting to 1\nlook at %s help for more detail\e[0m\n\n", argv[0]);
 	}
 
 	int chard = -1;
@@ -225,6 +231,27 @@ void colDecode7(int* code){
 void colDecode8(int* code){
 	int col = ((int)((double)(code[0])*0.2126 + (double)(code[1])*0.7152 + (double)(code[2])*0.0722)%8)+30;
 	printf("\e[%dm", col);
+}
+
+void colDecode9(int* code){
+	printf("\e[1;38;2;%d;%d;%dm", code[2], code[1], code[0]);
+}
+
+void colDecode10(int* code){
+	static char kevin = 0;
+	kevin++;
+	int n1=0;
+	int n2=0;
+	int n3=0;
+	if (kevin < 19){
+		if (code[0]<code[3]) n1 = code[0] + (code[3]>>4);
+		else n1 = code[0] - (code[3]>>2);
+		if (code[1]<code[4]) n2 = code[1] + (code[4]>>4);
+		else n2 = code[1] - (code[4]>>2);
+		if (code[2]<code[5]) n3 = code[2] + (code[5]>>4);
+		else n3 = code[2] - (code[5]>>2);
+	}
+	printf("\e[1;38;2;%d;%d;%dm", n1, n2, n3);
 }
 
 int cmpstr(char* textA, char* textB, size_t size){
