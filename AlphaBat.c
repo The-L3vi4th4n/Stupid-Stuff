@@ -57,7 +57,6 @@ int main(){
 			prev=inpt;
 			printf("%c", inpt);
 		}
-		printf(" %d %d\n", (unsigned int)prev, (unsigned int)inpt);
 		fflush(stdout);
 	}
 	printf("chars read : %llu\n", chars);
@@ -76,13 +75,22 @@ int main(){
 		inpt = 0;
 		unsigned long long bg = 0;
 		for (unsigned char i=0; i<SZE; i++){
-			if (vals[prev][i]>bg){
-				bg=vals[prev][i];
-				inpt=i;
+			bg+=vals[prev][i];
+		}
+		if (bg == 0){
+			printf("\n");
+			return 0;
+		}
+		unsigned long long bh = rand() % bg;
+		bg = 0;
+		for (int i=0; i<SZE; i++){
+			bg+=vals[prev][i];
+			if (bg > bh) { 
+				inpt = i; 
+				break;
 			}
 		}
-		if (rand()%SZE>SZE/2) vals[prev][inpt]+=1;
-		else vals[prev][inpt]-=1;
+
 		prev = inpt;
 		printf("%c", inpt);
 		fflush(stdout);
