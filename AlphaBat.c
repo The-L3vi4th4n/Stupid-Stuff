@@ -47,7 +47,7 @@ int main(){
 	unsigned long long chars = 0;
 	unsigned char inpt = 0;
 	unsigned char prev = 0;
-	printf("enter some text(A-Z a-z . ! , ( ) ? \\n spaces \" / are supported. anything else will be ignored:\n");
+	printf("enter some text:\n");
 	while (1){
 		inpt=getch(1,0);
 		chars+=1;
