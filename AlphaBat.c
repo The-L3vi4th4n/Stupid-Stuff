@@ -77,7 +77,7 @@ int main(){
 		inpt = 0;
 		for (unsigned char i=0; i<SZE; i++){
 			if (vals[prev][i]>inpt){
-				inpt=vals[prev][i]%126;
+				inpt=vals[prev][i];
 				e=i;
 			}
 		}
