@@ -72,17 +72,18 @@ int main(){
 	printf("Enter starting character: ");
 	prev = getch(1,0);
 	printf("%d\n", (unsigned int)inpt);
-	int e = 0;
 	while (1){
 		inpt = 0;
+		unsigned long long bg = 0;
 		for (unsigned char i=0; i<SZE; i++){
-			if (vals[prev][i]>inpt){
-				inpt=vals[prev][i];
-				e=i;
+			if (vals[prev][i]>bg){
+				bg=vals[prev][i];
+				inpt=i;
 			}
 		}
-		if (rand()%SZE>SZE/2) vals[prev][e]+=1;
-		else vals[prev][e]-=1;
+		if (rand()%SZE>SZE/2) vals[prev][inpt]+=1;
+		else vals[prev][inpt]-=1;
+		prev = inpt;
 		printf("%c", inpt);
 		fflush(stdout);
 	}
